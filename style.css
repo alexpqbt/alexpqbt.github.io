@@ -1,0 +1,196 @@
+@font-face {
+  font-family: "Victor Mono Normal";
+  src: url("static/victor-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("static/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100, 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Increase line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #101010;
+  --fg: #eb75a2;
+  --w: #cfced2;
+  --fade: color-mix(in srgb, var(--fg) 10%, transparent);
+}
+
+/* XKCD HELL ----------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  nav svg {
+    transition: none;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--w);
+  font-family: "Manrope", sans-serif;
+
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+ul {
+  margin-left: 1.4rem;
+  padding: 0;
+}
+
+li {
+  position: relative;
+}
+
+li::before {
+  content: "";
+  position: absolute;
+  left: -1.1rem;
+  top: 0.6em;
+  width: 0.5em;
+  height: 0.5em;
+  box-sizing: border-box;
+  border: 1px solid var(--fg);
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color 0.2s ease;
+}
+
+li:hover::before {
+  background: var(--fg);
+}
+
+.container {
+  width: fit-content;
+  max-width: 420px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.pink-span {
+  color: var(--fg);
+}
+
+a {
+  color: var(--w);
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav svg {
+  color: var(--w);
+  width: 32px;
+  transition: color 0.2s ease;
+}
+
+nav svg:hover {
+  color: var(--fg);
+}
+
+nav > a:nth-child(1) > svg {
+  transform: scale(0.85);
+}
+
+.content > * + * {
+  margin-top: 1rem;
+}
+
+.content .status {
+  opacity: 0.7;
+  font-weight: 100;
+}
