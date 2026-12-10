@@ -163,8 +163,15 @@ li:hover::before {
   color: var(--fg);
 }
 
+#welcome {
+  cursor: pointer;
+  -webkit-user-select: none; /* Safari */
+  user-select: none;
+}
+
 a {
   color: var(--w);
+  text-decoration: none;
 }
 
 nav {
