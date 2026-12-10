@@ -169,6 +169,10 @@ li:hover::before {
   user-select: none;
 }
 
+#status .pink-span:hover {
+  text-decoration: underline;
+}
+
 a {
   color: var(--w);
   text-decoration: none;
